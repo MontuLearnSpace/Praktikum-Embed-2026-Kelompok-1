@@ -1,2 +1,2 @@
-Kelompok XX:
+Kelompok 1:
     Rizki Farhan Nabil
