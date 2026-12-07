@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "author": "",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": -40, "left": 190, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": -40, "left": 340, "attrs": { "i2cAddress": "0x3c" } },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu2",
+      "top": 170,
+      "left": 190,
+      "attrs": { "accelX": "0.5", "accelZ": "0.87", "rotationZ": "45", "temperature": "30" }
+    },
+    { "type": "board-ssd1306", "id": "oled2", "top": 170, "left": 340, "attrs": { "i2cAddress": "0x3d" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "imu1:VCC", "esp:3V3", "red", [] ],
+    [ "imu1:GND", "esp:GND.2", "black", [] ],
+    [ "imu1:SDA", "esp:21", "green", [] ],
+    [ "imu1:SCL", "esp:22", "blue", [] ],
+    [ "imu1:AD0", "esp:GND.2", "black", [] ],
+
+    [ "imu2:VCC", "esp:3V3", "red", [] ],
+    [ "imu2:GND", "esp:GND.2", "black", [] ],
+    [ "imu2:SDA", "esp:21", "green", [] ],
+    [ "imu2:SCL", "esp:22", "blue", [] ],
+    [ "imu2:AD0", "esp:3V3", "orange", [] ],
+
+    [ "oled1:VCC", "esp:3V3", "red", [] ],
+    [ "oled1:GND", "esp:GND.2", "black", [] ],
+    [ "oled1:SDA", "esp:21", "green", [] ],
+    [ "oled1:SCL", "esp:22", "blue", [] ],
+
+    [ "oled2:VCC", "esp:3V3", "red", [] ],
+    [ "oled2:GND", "esp:GND.2", "black", [] ],
+    [ "oled2:SDA", "esp:21", "green", [] ],
+    [ "oled2:SCL", "esp:22", "blue", [] ]
+  ],
+  "dependencies": {}
+}

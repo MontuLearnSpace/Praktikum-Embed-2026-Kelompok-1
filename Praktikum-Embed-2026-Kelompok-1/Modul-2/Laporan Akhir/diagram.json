@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "author": "Jam Analog 3 Motor Stepper",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 140,
+      "left": 520,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_ms",
+      "top": -300,
+      "left": -35,
+      "attrs": {
+        "text": "JARUM MILIDETIK"
+      }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stp_ms",
+      "top": -270,
+      "left": -40,
+      "attrs": {
+        "size": "17",
+        "arrow": "red",
+        "display": "angle"
+      }
+    },
+    {
+      "type": "wokwi-a4988",
+      "id": "drv_ms",
+      "top": 20,
+      "left": -10,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_det",
+      "top": -300,
+      "left": 155,
+      "attrs": {
+        "text": "JARUM DETIK"
+      }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stp_det",
+      "top": -270,
+      "left": 150,
+      "attrs": {
+        "size": "17",
+        "arrow": "orange",
+        "display": "angle"
+      }
+    },
+    {
+      "type": "wokwi-a4988",
+      "id": "drv_det",
+      "top": 20,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_mnt",
+      "top": -300,
+      "left": 345,
+      "attrs": {
+        "text": "JARUM MENIT"
+      }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stp_mnt",
+      "top": -270,
+      "left": 340,
+      "attrs": {
+        "size": "17",
+        "arrow": "blue",
+        "display": "angle"
+      }
+    },
+    {
+      "type": "wokwi-a4988",
+      "id": "drv_mnt",
+      "top": 20,
+      "left": 370,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "drv_ms:1B",
+      "stp_ms:B-",
+      "black",
+      []
+    ],
+    [
+      "drv_ms:1A",
+      "stp_ms:B+",
+      "green",
+      []
+    ],
+    [
+      "drv_ms:2A",
+      "stp_ms:A+",
+      "blue",
+      []
+    ],
+    [
+      "drv_ms:2B",
+      "stp_ms:A-",
+      "red",
+      []
+    ],
+    [
+      "drv_ms:RESET",
+      "drv_ms:SLEEP",
+      "gray",
+      []
+    ],
+    [
+      "drv_ms:STEP",
+      "esp:D32",
+      "purple",
+      []
+    ],
+    [
+      "drv_ms:DIR",
+      "esp:D33",
+      "gold",
+      []
+    ],
+    [
+      "drv_ms:VDD",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "drv_ms:GND.1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "drv_det:1B",
+      "stp_det:B-",
+      "black",
+      []
+    ],
+    [
+      "drv_det:1A",
+      "stp_det:B+",
+      "green",
+      []
+    ],
+    [
+      "drv_det:2A",
+      "stp_det:A+",
+      "blue",
+      []
+    ],
+    [
+      "drv_det:2B",
+      "stp_det:A-",
+      "red",
+      []
+    ],
+    [
+      "drv_det:RESET",
+      "drv_det:SLEEP",
+      "gray",
+      []
+    ],
+    [
+      "drv_det:STEP",
+      "esp:D25",
+      "purple",
+      []
+    ],
+    [
+      "drv_det:DIR",
+      "esp:D26",
+      "gold",
+      []
+    ],
+    [
+      "drv_det:VDD",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "drv_det:GND.1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "drv_mnt:1B",
+      "stp_mnt:B-",
+      "black",
+      []
+    ],
+    [
+      "drv_mnt:1A",
+      "stp_mnt:B+",
+      "green",
+      []
+    ],
+    [
+      "drv_mnt:2A",
+      "stp_mnt:A+",
+      "blue",
+      []
+    ],
+    [
+      "drv_mnt:2B",
+      "stp_mnt:A-",
+      "red",
+      []
+    ],
+    [
+      "drv_mnt:RESET",
+      "drv_mnt:SLEEP",
+      "gray",
+      []
+    ],
+    [
+      "drv_mnt:STEP",
+      "esp:D27",
+      "purple",
+      []
+    ],
+    [
+      "drv_mnt:DIR",
+      "esp:D14",
+      "gold",
+      []
+    ],
+    [
+      "drv_mnt:VDD",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "drv_mnt:GND.1",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

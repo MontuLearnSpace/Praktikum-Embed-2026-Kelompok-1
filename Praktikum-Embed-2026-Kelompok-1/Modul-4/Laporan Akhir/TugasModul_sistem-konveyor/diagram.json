@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "author": "Praktikum Sistem Tertanam",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": -10, "left": 230, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -110, "left": 10, "attrs": { "value": "50" } },
+    { "type": "wokwi-pushbutton", "id": "btnEstop", "top": 260, "left": -230, "attrs": { "color": "red", "label": "E-STOP", "bounce": "0" } },
+    { "type": "wokwi-pushbutton", "id": "btnResume", "top": 190, "left": -230, "attrs": { "color": "green", "label": "RESUME", "bounce": "0" } },
+    { "type": "wokwi-pushbutton", "id": "btnItem", "top": 120, "left": -230, "attrs": { "color": "blue", "label": "SENSOR BARANG", "bounce": "0" } },
+    { "type": "wokwi-slide-switch", "id": "swFault", "top": 40, "left": -200, "attrs": { "label": "FAULT" } },
+    { "type": "wokwi-resistor", "id": "rMotor", "top": 150, "left": 200, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledMotor", "top": 100, "left": 290, "attrs": { "color": "green", "label": "MOTOR (PWM)" } },
+    { "type": "wokwi-resistor", "id": "rAlarm", "top": 200, "left": 200, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledAlarm", "top": 160, "left": 360, "attrs": { "color": "red", "label": "ALARM" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "oled1:SDA", "esp:21", "blue", [] ],
+    [ "oled1:SCL", "esp:22", "orange", [] ],
+    [ "oled1:VCC", "esp:3V3", "red", [] ],
+    [ "oled1:GND", "esp:GND.2", "black", [] ],
+
+    [ "pot1:VCC", "esp:3V3", "red", [] ],
+    [ "pot1:GND", "esp:GND.1", "black", [] ],
+    [ "pot1:SIG", "esp:34", "violet", [] ],
+
+    [ "btnEstop:1.l", "esp:27", "red", [] ],
+    [ "btnEstop:2.l", "esp:GND.1", "black", [] ],
+    [ "btnResume:1.l", "esp:26", "green", [] ],
+    [ "btnResume:2.l", "esp:GND.1", "black", [] ],
+    [ "btnItem:1.l", "esp:25", "blue", [] ],
+    [ "btnItem:2.l", "esp:GND.1", "black", [] ],
+
+    [ "swFault:2", "esp:14", "gold", [] ],
+    [ "swFault:3", "esp:GND.1", "black", [] ],
+
+    [ "esp:2", "rMotor:1", "green", [] ],
+    [ "rMotor:2", "ledMotor:A", "green", [] ],
+    [ "ledMotor:C", "esp:GND.3", "black", [] ],
+    [ "esp:4", "rAlarm:1", "red", [] ],
+    [ "rAlarm:2", "ledAlarm:A", "red", [] ],
+    [ "ledAlarm:C", "esp:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}
